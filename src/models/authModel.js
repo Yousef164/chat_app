@@ -1,7 +1,7 @@
 const jwt = require("jsonwebtoken");
 const User = require("./schemas/userSchema");
 
-JWT_SECRET = process.env.JWT_SECRET;
+const { jwtSecret } = require("../config/env")
 
 const throwError = (err) => {
   throw { message: err.message, status: err.status };
@@ -26,7 +26,7 @@ exports.login = async (data) => {
   try {
     const existingUser = await User.findOne({ phoneNumber: data.phoneNumber });
     if (existingUser) {
-      const token = jwt.sign({ userId: existingUser._id }, JWT_SECRET, { expiresIn: "1h" });
+      const token = jwt.sign({ userId: existingUser._id }, jwtSecret, { expiresIn: "1h" });
       return { message: "Login successful", token: token };
     } else {
       if(!existingUser) {

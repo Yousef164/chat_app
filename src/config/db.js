@@ -6,7 +6,7 @@ const connectDB = async () => {
   try {
     const connection = await mongoose.connect(db);
 
-    console.log(`✅ MongoDB Connected: ${connection.host}`);
+    console.log(`✅ MongoDB Connected`);
   } catch (err) {
     console.error(`❌ Database connection failed: ${err.message}`);
     process.exit(1);

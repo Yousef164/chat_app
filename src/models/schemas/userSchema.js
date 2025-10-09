@@ -1,14 +1,19 @@
 const mongoose = require("mongoose");
 
 const userSchema = mongoose.Schema({
+  googleId: {
+    type: String,
+    unique: true,
+    sparse: true
+  },
   name: {
     type: String,
     required: true,
   },
   phoneNumber: {
     type: Number,
-    required: true,
-    unique: true
+    unique: true,
+    sparse: true
   },
   image: {
     type: String,
